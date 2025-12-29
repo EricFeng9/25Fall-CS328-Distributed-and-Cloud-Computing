@@ -1,0 +1,454 @@
+# write sth here.
+# OpenAPI版本号 
+openapi: 3.0.0
+
+# PI基本信息
+info:
+  title: SUSTech Merch Store API  # API 的标题
+  description: 
+    This is the RESTful API service for the SUSTech Merch Store.
+    It provides operations for products, users, and orders.
+
+#API服务器的地址
+servers:
+  - url: http://localhost:8000  
+
+
+#  定义可复用的数据模型 (Schemas) 方便复用
+
+components:
+  schemas:
+    #Product Schemas
+    Product:
+      type: object  #定义这是一个对象
+      properties:  #定义对象的属性
+        id:
+          type: integer
+          description: 商品的唯一ID
+        name:
+          type: string
+          description: 商品名称
+        description:
+          type: string
+          description: 商品描述
+        category:
+          type: string
+          description: 商品分类
+        price:
+          type: number
+          format: double 
+          description: 商品价格
+        slogan:
+          type: string
+          description: 商品宣传语
+        stock:
+          type: integer
+          description: 商品库存
+
+    #User Schema
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: 用户的唯一ID
+        sid:
+          type: string
+          description: 用户的学号
+        username:
+          type: string
+          description: 用户名
+        email:
+          type: string
+          format: email  
+          description: 用户的邮箱
+    
+    #用于用户注册的请求体
+    UserRegister:
+      type: object
+      required:  #必需的字段
+        - sid
+        - username
+        - email
+        - password
+      properties:
+        sid:
+          type: string
+        username:
+          type: string
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password # format: password会提示UI隐藏输入内容
+          description: 用户密码 (明文)
+          
+    #用于用户登录的请求体
+    UserLogin:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+          format: password
+          
+    #用于更新用户的请求体模型
+    UserUpdate:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+          description: "输入新密码以更新，留空则不修改"
+
+    #Order Schema
+    Order:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: 订单的唯一ID
+        user_id:
+          type: integer
+          description: 用户的ID
+        product_id:
+          type: integer
+          description: 商品的ID
+        quantity:
+          type: integer
+          description: 购买数量 (1-3)
+        total_price:
+          type: number
+          format: double
+          description: 订单总价
+        created_at:
+          type: string
+          format: date-time  #指定为日期时间格式
+          description: 订单创建时间
+          
+    #用于创建订单的请求体
+    OrderCreate:
+      type: object
+      required:
+        - product_id
+        - quantity
+      properties:
+        product_id:
+          type: integer
+        quantity:
+          type: integer
+          minimum: 1      #最小值为1
+          maximum: 3      #最大值为3
+          description: "每个订单只能购买1-3件商品"
+          
+    #错误响应
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+          description: 详细的错误信息
+          
+  #定义安全方案  定义了如何进行JWT认证。
+  securitySchemes:
+    BearerAuth:  #名字
+      type: http       # 认证类型为http
+      scheme: bearer   #具体的方案为bearer
+      bearerFormat: JWT #提示这是一个JWT Token
+
+
+# 定义所有API的路径
+
+paths:
+  /:
+    get:  # HTTP GET方法
+      summary: "欢迎接口"
+      description: "返回一个欢迎消息"
+      responses: #定义可能的响应
+        '200': #HTTP 200 OK 响应
+          description: "成功返回欢迎消息"
+          content:
+            application/json: #响应的内容类型
+              schema: #响应体的结构
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Welcome to the SUSTech Merch Store!" #示例值
+
+  /products:
+    get:
+      summary: "获取所有商品列表"
+      tags: [Products] #给API打标签，方便在UI中分组
+      responses:
+        '200':
+          description: "成功返回所有商品的列表"
+          content:
+            application/json:
+              schema:
+                type: array #响应体是一个数组
+                items:
+                  $ref: '#/components/schemas/Product' #数组中的每个元素都是一个Product对象
+
+  /products/{product_id}:
+    get:
+      summary: "根据ID获取单个商品"
+      tags: [Products]
+      parameters: # 定义URL路径参数
+        - name: product_id # 参数名！必须和路径中的product_id一致
+          in: path         # 参数位置在路径中
+          required: true   # 这是个必需参数
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: "成功返回商品信息"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '404': # 404响应
+          description: "商品未找到"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /register:
+    post:
+      summary: "用户注册"
+      tags: [Users]
+      requestBody: #定义请求体
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRegister' #引用注册模型
+      responses:
+        '201': # HTTP 201，资源创建成功的响应
+          description: "用户注册成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_id:
+                    type: integer
+                  message:
+                    type: string
+                    example: "User registered successfully"
+        '400':
+          description: "无效的输入，或用户名/邮箱已存在"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /login:
+    post:
+      summary: "用户登录"
+      tags: [Users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserLogin'
+      responses:
+        '200':
+          description: "登录成功，返回JWT Token"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    type: string
+                    example: "bearer"
+        '401':
+          description: "认证失败 (用户名或密码错误)"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /users/{user_id}:
+    get:
+      summary: "根据ID获取用户信息"
+      tags: [Users]
+      security: # !! 指定这个API需要认证
+        - BearerAuth: [] #引用上面定义的BearerAuth方案
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: "成功返回用户信息"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User' # ！实现时不能返回密码哈希
+        '401':
+          description: "未授权"
+        '403':
+          description: "禁止访问 (例如，非管理员或非本人)"
+        '404':
+          description: "用户未找到"
+
+    put:
+      summary: "更新用户信息"
+      tags: [Users]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdate'
+      responses:
+        '200':
+          description: "用户信息更新成功"
+        '401':
+          description: "未授权"
+        '403':
+          description: "禁止访问"
+        '404':
+          description: "用户未找到"
+
+    delete:
+      summary: "停用用户账户"
+      tags: [Users]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204': # HTTP 204 No Content，删除成功的响应
+          description: "用户删除成功"
+        '401':
+          description: "未授权"
+        '403':
+          description: "禁止访问"
+        '404':
+          description: "用户未找到"
+
+  # --- Order Paths ---
+  /orders:
+    post:
+      summary: "创建新订单"
+      tags: [Orders]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreate'
+      responses:
+        '201':
+          description: "订单创建成功"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: "无效输入 (例如，库存不足)"
+        '401':
+          description: "未授权"
+
+  /users/{user_id}/orders:
+    get:
+      summary: "获取某个用户的所有订单"
+      tags: [Orders]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: "成功返回订单列表"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+        '401':
+          description: "未授权"
+        '403':
+          description: "禁止访问"
+
+  /orders/{order_id}:
+    get:
+      summary: "根据ID获取单个订单"
+      tags: [Orders]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: "成功返回订单信息"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          description: "未授权"
+        '403':
+          description: "禁止访问"
+        '404':
+          description: "订单未找到"
+
+    delete:
+      summary: "取消订单"
+      tags: [Orders]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: "订单取消成功"
+        '401':
+          description: "未授权"
+        '403':
+          description: "禁止访问"
+        '404':
+          description: "订单未找到"

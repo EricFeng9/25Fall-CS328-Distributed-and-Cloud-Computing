@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{a4wide}
+\usepackage{graphicx}
+\usepackage{float}
+
+\pagestyle{empty}
+
+\title{CS328 - Distributed and Cloud Computing\\Assignment 4 Report}
+\author{Junming Feng -- 12311031}
+\date{December 10, 2025}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\section*{1\quad Introduction}
+This assignment sets up Kubernetes deployments and scheduling experiments on local Kind clusters. Two tasks were completed: (1) Task 0 builds a Flask service exposing Pod/node info with graceful shutdown, containerizes it, and deploys it as a Deployment+Service on a 4-node Kind cluster with rolling upgrade; (2) Task 1 runs on a 6-node cluster to verify node labels/taints, pod anti-affinity, weighted node affinity, and uses tolerations so that five replicas land on five nodes. All commands and outputs are recorded in \texttt{run.md}, and all screenshots are embedded below.	
+
+\section*{2\quad Environment and Key Configurations}
+\begin{itemize}
+  \item \textbf{Local setup}: WSL2 + Docker 29.1.2 + Kind v0.23.0 (node v1.30.0).
+  \item \textbf{Application}: \texttt{flask\_app/app.py} returns Pod/Pod IP/node name at root, provides \texttt{/chat/<username>} endpoint, and handles SIGTERM/SIGINT for graceful shutdown; \texttt{Dockerfile} based on \texttt{python:3.11-slim}, image tags 1.0.0 and 1.0.1.
+  \item \textbf{Task 0 cluster/resources}: Kind config \texttt{t0/kind-config.yaml} (1 control-plane + 3 workers); deployment \texttt{t0/t0.yaml} with 4 replicas, readiness/liveness probes, \texttt{maxUnavailable=1}, \texttt{maxSurge=1}, Service type ClusterIP.
+  \item \textbf{Task 1 cluster/resources}: Kind config \texttt{t1/kind-config.yaml} (1 control-plane + 5 workers); node labels: worker $\rightarrow$ \texttt{usage=normal}, worker2/3 $\rightarrow$ \texttt{usage=normal, capability=powerful}, worker4/5 $\rightarrow$ \texttt{usage=backup}; taint: worker3 \texttt{class=vip:NoSchedule}; deployment \texttt{t1/t1.yaml} adds pod anti-affinity, weighted node affinity (powerful $>$ normal $>$ backup), and toleration to allow scheduling onto the tainted node.
+\end{itemize}
+
+\section*{3\quad Task 0: Deployment and Rolling Upgrade}
+\subsection*{3.1\quad Load balancing verification}
+Repeated \texttt{curl} to the Service ClusterIP from within the control-plane node shows alternating \texttt{pod\_name} and \texttt{node\_name}, confirming round-robin distribution.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{results/1.png}
+  \caption{Load balancing across Pods and nodes.}
+\end{figure}
+
+\subsection*{3.2\quad Self-healing}
+Deleting one Pod triggers the Deployment to recreate it, restoring replica count.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{results/2.png}
+  \caption{Deployment recreates the deleted Pod.}
+\end{figure}
+
+\subsection*{3.3\quad Rolling upgrade to 1.0.1}
+Rebuilt image \texttt{flask-k8s-demo:1.0.1}, loaded it into the Kind cluster, and used \texttt{kubectl set image} to roll forward. With \texttt{maxUnavailable=1} and \texttt{maxSurge=1}, availability was maintained. The new \texttt{/chat/<username>} endpoint works.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\textwidth]{results/3.png}\hfill
+  \includegraphics[width=0.48\textwidth]{results/4.png}
+  \caption{Building and loading image 1.0.1 into the Kind cluster.}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\textwidth]{results/5.png}\hfill
+  \includegraphics[width=0.48\textwidth]{results/6.png}
+  \caption{Rolling update status and new \texttt{/chat/<username>} endpoint response.}
+\end{figure}
+
+\subsection*{3.4\quad Full command sequence}
+Key steps:
+\begin{verbatim}
+# In-cluster load balancing checks
+docker exec -it a4-t0-control-plane sh
+curl http://10.96.193.36:5000/
+
+# Delete a Pod and observe self-healing
+kubectl delete pod <pod_name>
+
+# Build and roll to 1.0.1
+cd flask_app
+DOCKER_BUILDKIT=0 docker build -t flask-k8s-demo:1.0.1 .
+cd ..
+kind load docker-image flask-k8s-demo:1.0.1 --name a4-t0
+kubectl set image deployment/flask-demo flask-demo=flask-k8s-demo:1.0.1
+kubectl rollout status deployment/flask-demo
+kubectl describe deployment/flask-demo
+\end{verbatim}
+
+\section*{4\quad Task 1: Scheduling Strategies and Scaling}
+\subsection*{4.1\quad Scaling observations}
+Scaling replicas 1$\rightarrow$5 shows:
+\begin{itemize}
+  \item 1 replica: scheduled to a powerful node.
+  \item 2 replicas: spread across powerful + normal.
+  \item 3 replicas: adds a backup node.
+  \item 4 replicas: covers powerful/normal/backup mix.
+  \item 5 replicas (without toleration): fifth replica Pending due to taint on worker3.
+\end{itemize}
+
+\subsection*{4.2\quad Five replicas on five nodes with toleration}
+After adding toleration \texttt{class=vip:NoSchedule} to the Pod template, scaling to five replicas places one Pod on each of worker, worker2, worker3, worker4, and worker5, respecting anti-affinity.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\textwidth]{results/7.png}\hfill
+  \includegraphics[width=0.48\textwidth]{results/8.png}
+  \caption{Scaling to 1 and 2 replicas with node distribution.}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\textwidth]{results/8-1.png}\hfill
+  \includegraphics[width=0.48\textwidth]{results/8-2.png}
+  \caption{Scaling to 3 and 4 replicas across powerful/normal/backup nodes.}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{results/9.png}
+  \caption{Final scaling to five replicas.}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{results/10.png}
+  \caption{Five replicas distributed to five nodes after adding toleration.}
+\end{figure}
+
+\subsection*{4.3\quad Full command sequence}
+\begin{verbatim}
+# Load image to cluster
+kind load docker-image flask-k8s-demo:1.0.1 --name a4-t1
+
+# Apply config and inspect 1 replica
+kubectl apply -f t1/t1.yaml
+kubectl get pods -o wide
+
+# Scale up
+kubectl scale deployment flask-demo --replicas=2
+kubectl get pods -o wide
+kubectl scale deployment flask-demo --replicas=3
+kubectl get pods -o wide
+kubectl scale deployment flask-demo --replicas=4
+kubectl get pods -o wide
+kubectl scale deployment flask-demo --replicas=5
+kubectl get pods -o wide
+
+# Ensure five replicas across five nodes (toleration already in t1.yaml)
+kubectl apply -f t1/t1.yaml
+kubectl scale deployment flask-demo --replicas=5
+kubectl get pods -o wide
+\end{verbatim}
+
+\subsection*{4.4\quad Rationale}
+Anti-affinity keeps multiple replicas off the same node to reduce single-node risk. Weighted node affinity prefers powerful nodes, then normal, then backup. The toleration allows scheduling onto the tainted node worker3 so the fifth replica can be placed, achieving one replica per node.
+
+\section*{5\quad Bonus: Future Cloud Computing Lab Idea}
+Propose a low-cost lab to deploy a small LLM/multimodal inference service, mapping core cloud-native concepts to AI workloads (service interface, scheduling, concurrency/observability, elasticity).
+\begin{itemize}
+  \item \textbf{Goal}: run a usable inference service with batch and streaming endpoints, collect metrics (QPS, latency, resource usage), and perform simple tuning.
+  \item \textbf{Model/runtime}: 1B--3B quantized LLM (e.g., Phi-3-mini or Qwen2.5-1.5B 4bit); lightweight VLM (Phi-3.5-vision/llava-phi 4bit); runtime via \texttt{ollama} or \texttt{llama.cpp}; CPU-capable, GPU (6--8GB) preferred.
+  \item \textbf{Service interface}: Flask/FastAPI proxy exposing \texttt{/v1/chat} (single), \texttt{/v1/batch} (list input), \texttt{/v1/stream} (SSE/WebSocket). Backend calls local model process.
+  \item \textbf{Batch and streaming}: implement simple batching; record throughput and batch latency; streaming outputs tokens/chunks and measures first-token latency and stream stability.
+  \item \textbf{Observability}: use \texttt{prometheus\_client} to expose metrics (QPS, first-token latency, total latency, CPU/memory/VRAM).
+  \item \textbf{Load test \& tuning}: use \texttt{hey}/\texttt{ab} on single and batch endpoints; vary batch size (1/4/8) and concurrency (1/4/8); find max QPS under acceptable latency; compare CPU vs GPU if available.
+  \item \textbf{Test set}: 10--50 multi-turn samples covering short/long texts to check correctness, performance, and stability.
+\end{itemize}
+
+\end{document}

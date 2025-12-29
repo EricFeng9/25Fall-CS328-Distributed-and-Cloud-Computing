@@ -1,0 +1,505 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.12.3)  10 DEC 2025 17:26
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/base/size11.clo
+File: size11.clo 2024/06/29 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count196
+\c@section=\count197
+\c@subsection=\count198
+\c@subsubsection=\count199
+\c@paragraph=\count266
+\c@subparagraph=\count267
+\c@figure=\count268
+\c@table=\count269
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen141
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks17
+\inpenc@posthook=\toks18
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2025/02/14 v25.4 The multilingual framework for pdfLaTeX, LuaLaT
+eX and XeLaTeX
+\babel@savecnt=\count270
+\U@D=\dimen142
+\l@unhyphenated=\language90
+
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/babel/txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count271
+
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/babel-english/english.ldf
+Language: english 2017/06/06 v3.3r English support from the babel system
+Package babel Info: Hyphen rules for 'canadian' set to \l@english
+(babel)             (\language0). Reported on input line 102.
+Package babel Info: Hyphen rules for 'australian' set to \l@ukenglish
+(babel)             (\language22). Reported on input line 105.
+Package babel Info: Hyphen rules for 'newzealand' set to \l@ukenglish
+(babel)             (\language22). Reported on input line 108.
+))
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/babel/locale/en/babel-english
+.tex
+Package babel Info: Importing font and identification data for english
+(babel)             from babel-en.ini. Reported on input line 11.
+) (e:/Programme/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2024-11-05 v7.01l Hypertext links for LaTeX
+
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks19
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (e:/Programme/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring
+.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+ (e:/Programme/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count272
+) (e:/Programme/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count273
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen143
+\Hy@linkcounter=\count274
+\Hy@pagecounter=\count275
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2024-11-05 v7.01l Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count276
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2024-11-05 v7.01l Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4157.
+Package hyperref Info: Link nesting OFF on input line 4162.
+Package hyperref Info: Hyper index ON on input line 4165.
+Package hyperref Info: Plain pages OFF on input line 4172.
+Package hyperref Info: Backreferencing OFF on input line 4177.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4424.
+\c@Hy@tempcnt=\count277
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4763.
+\XeTeXLinkMargin=\dimen144
+
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count278
+\Field@Width=\dimen145
+\Fld@charsize=\dimen146
+Package hyperref Info: Hyper figures OFF on input line 6042.
+Package hyperref Info: Link nesting OFF on input line 6047.
+Package hyperref Info: Hyper index ON on input line 6050.
+Package hyperref Info: backreferencing OFF on input line 6057.
+Package hyperref Info: Link coloring OFF on input line 6062.
+Package hyperref Info: Link coloring with OCG OFF on input line 6067.
+Package hyperref Info: PDF/A mode OFF on input line 6072.
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count279
+\c@Item=\count280
+\c@Hfootnote=\count281
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2024-11-05 v7.01l Hyperref driver for pdfTeX
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+\Fld@listcount=\count282
+\c@bookmark@seq@number=\count283
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.s
+ty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+
+(e:/Programme/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.s
+ty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+85.
+)
+\Hy@SectionHShift=\skip51
+) (e:/Programme/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen147
+\lightrulewidth=\dimen148
+\cmidrulewidth=\dimen149
+\belowrulesep=\dimen150
+\belowbottomsep=\dimen151
+\aboverulesep=\dimen152
+\abovetopsep=\dimen153
+\cmidrulesep=\dimen154
+\cmidrulekern=\dimen155
+\defaultaddspace=\dimen156
+\@cmidla=\count284
+\@cmidlb=\count285
+\@aboverulesep=\dimen157
+\@belowrulesep=\dimen158
+\@thisruleclass=\count286
+\@lastruleclass=\count287
+\@thisrulewidth=\dimen159
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/a4wide/a4wide.sty
+Package: a4wide 1994/08/30
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/ntgclass/a4.sty
+Package: a4 2023/01/10 v1.2g A4 based page layout
+))
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen160
+\Gin@req@width=\dimen161
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count288
+\float@exts=\toks20
+\float@box=\box52
+\@float@everytoks=\toks21
+\@floatcapt=\box53
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count289
+\l__pdf_internal_box=\box54
+)
+No file main.aux.
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+Package hyperref Info: Link coloring OFF on input line 16.
+\@outlinefile=\write3
+\openout3 = `main.out'.
+
+(e:/Programme/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count290
+\scratchdimen=\dimen162
+\scratchbox=\box55
+\nofMPsegments=\count291
+\nofMParguments=\count292
+\everyMPshowfont=\toks22
+\MPscratchCnt=\count293
+\MPscratchDim=\dimen163
+\MPnumerator=\count294
+\makeMPintoPDFobject=\count295
+\everyMPtoPDFconversion=\toks23
+)
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(e:/Programme/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 19.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 19.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 19.
+
+Overfull \hbox (41.34517pt too wide) in paragraph at lines 28--29
+\OT1/cmr/m/n/10.95 work-ers); de-ploy-ment \OT1/cmtt/m/n/10.95 t0/t0.yaml \OT1/
+cmr/m/n/10.95 with 4 repli-cas, readi-ness/liveness probes, \OT1/cmtt/m/n/10.95
+ maxUnavailable=1\OT1/cmr/m/n/10.95 ,
+ []
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <10.95> on input line 29.
+
+Overfull \hbox (70.36139pt too wide) in paragraph at lines 29--30
+\OT1/cmr/m/n/10.95 work-ers); node la-bels: worker $\OMS/cmsy/m/n/10.95 !$ \OT1
+/cmtt/m/n/10.95 usage=normal\OT1/cmr/m/n/10.95 , worker2/3 $\OMS/cmsy/m/n/10.95
+ !$ \OT1/cmtt/m/n/10.95 usage=normal, capability=powerful\OT1/cmr/m/n/10.95 ,
+ []
+
+
+Overfull \hbox (29.6742pt too wide) in paragraph at lines 29--30
+\OT1/cmr/m/n/10.95 worker4/5 $\OMS/cmsy/m/n/10.95 !$ \OT1/cmtt/m/n/10.95 usage=
+backup\OT1/cmr/m/n/10.95 ; taint: worker3 \OT1/cmtt/m/n/10.95 class=vip:NoSched
+ule\OT1/cmr/m/n/10.95 ; de-ploy-ment \OT1/cmtt/m/n/10.95 t1/t1.yaml
+ []
+
+<results/1.png, id=4, 904.37875pt x 421.575pt>
+File: results/1.png Graphic file (type png)
+<use results/1.png>
+Package pdftex.def Info: results/1.png  used on input line 37.
+(pdftex.def)             Requested size: 420.5197pt x 196.02391pt.
+
+
+[1
+
+{e:/Programme/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{e:/Pro
+gramme/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+<results/2.png, id=23, 762.85pt x 312.16624pt>
+File: results/2.png Graphic file (type png)
+<use results/2.png>
+Package pdftex.def Info: results/2.png  used on input line 45.
+(pdftex.def)             Requested size: 420.5197pt x 172.07779pt.
+<results/3.png, id=24, 858.20625pt x 733.74126pt>
+File: results/3.png Graphic file (type png)
+<use results/3.png>
+Package pdftex.def Info: results/3.png  used on input line 53.
+(pdftex.def)             Requested size: 212.4719pt x 181.6547pt.
+<results/4.png, id=25, 883.3pt x 341.275pt>
+File: results/4.png Graphic file (type png)
+<use results/4.png>
+Package pdftex.def Info: results/4.png  used on input line 54.
+(pdftex.def)             Requested size: 212.4719pt x 82.08992pt.
+<results/5.png, id=26, 873.2625pt x 818.05624pt>
+File: results/5.png Graphic file (type png)
+<use results/5.png>
+Package pdftex.def Info: results/5.png  used on input line 59.
+(pdftex.def)             Requested size: 212.4719pt x 199.03372pt.
+<results/6.png, id=27, 867.24pt x 853.1875pt>
+File: results/6.png Graphic file (type png)
+<use results/6.png>
+Package pdftex.def Info: results/6.png  used on input line 60.
+(pdftex.def)             Requested size: 212.4719pt x 209.02626pt.
+
+
+[2
+pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.62 \end{figure}
+                 
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.62 \end{figure}
+                  <./results/1.png (PNG copy)> <./results/2.png (PNG copy)>]
+
+[3
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.82 \end{verbatim}
+                   
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.82 \end{verbatim}
+                    <./results/3.png (PNG copy)> <./results/4.png (PNG copy)> <
+./results/5.png (PNG copy)> <./results/6.png (PNG copy)>]
+<results/7.png, id=43, 873.2625pt x 224.84pt>
+File: results/7.png Graphic file (type png)
+<use results/7.png>
+Package pdftex.def Info: results/7.png  used on input line 99.
+(pdftex.def)             Requested size: 212.4719pt x 54.70374pt.
+<results/8.png, id=44, 879.285pt x 246.9225pt>
+File: results/8.png Graphic file (type png)
+<use results/8.png>
+Package pdftex.def Info: results/8.png  used on input line 100.
+(pdftex.def)             Requested size: 212.4719pt x 59.66574pt.
+<results/8-1.png, id=45, 889.3225pt x 287.0725pt>
+File: results/8-1.png Graphic file (type png)
+<use results/8-1.png>
+Package pdftex.def Info: results/8-1.png  used on input line 105.
+(pdftex.def)             Requested size: 212.4719pt x 68.58342pt.
+<results/8-2.png, id=46, 879.285pt x 336.25626pt>
+File: results/8-2.png Graphic file (type png)
+<use results/8-2.png>
+Package pdftex.def Info: results/8-2.png  used on input line 106.
+(pdftex.def)             Requested size: 212.4719pt x 81.25215pt.
+<results/9.png, id=47, 1183.42125pt x 155.58125pt>
+File: results/9.png Graphic file (type png)
+<use results/9.png>
+Package pdftex.def Info: results/9.png  used on input line 111.
+(pdftex.def)             Requested size: 420.5197pt x 55.28513pt.
+<results/10.png, id=48, 884.30376pt x 311.1625pt>
+File: results/10.png Graphic file (type png)
+<use results/10.png>
+Package pdftex.def Info: results/10.png  used on input line 116.
+(pdftex.def)             Requested size: 420.5197pt x 147.9699pt.
+
+
+[4
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.118 \end{figure}
+                  
+pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.118 \end{figure}
+                   <./results/7.png (PNG copy)> <./results/8.png (PNG copy)> <.
+/results/8-1.png (PNG copy)> <./results/8-2.png (PNG copy)>]
+
+[5
+pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.147 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.147 
+       <./results/9.png (PNG copy)> <./results/10.png (PNG copy)>]
+Overfull \hbox (4.5314pt too wide) in paragraph at lines 149--150
+\OT1/cmr/m/n/10.95 cloud-native con-cepts to AI work-loads (ser-vice in-ter-fac
+e, schedul-ing, con-cur-rency/observability,
+ []
+
+
+
+[6] (./main.aux)
+ ***********
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+ ***********
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  D41D8CD98F00B204E9800998ECF8427E;0.
+ ) 
+Here is how much of TeX's memory you used:
+ 9803 strings out of 473190
+ 157144 string characters out of 5714769
+ 564341 words of memory out of 5000000
+ 32930 multiletter control sequences out of 15000+600000
+ 564517 words of font info for 55 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 75i,7n,79p,618b,598s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<e:/Programme/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.p
+fb><e:/Programme/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.
+pfb><e:/Programme/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10
+.pfb><e:/Programme/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10
+.pfb><e:/Programme/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12
+.pfb><e:/Programme/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17
+.pfb><e:/Programme/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy1
+0.pfb><e:/Programme/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt
+10.pfb><e:/Programme/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm10
+95.pfb>
+Output written on main.pdf (6 pages, 664748 bytes).
+PDF statistics:
+ 117 PDF objects out of 1000 (max. 8388607)
+ 78 compressed objects within 1 object stream
+ 28 named destinations out of 1000 (max. 500000)
+ 61 words of extra memory for PDF output out of 10000 (max. 10000000)
+

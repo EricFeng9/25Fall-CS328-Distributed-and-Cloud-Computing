@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package logging_service;
+
+// LogEntry 代表一条日志消息
+message LogEntry {
+    string service_name = 1;  // e.g., "API Service"
+    string level = 2;         // e.g., "INFO", "ERROR", "DEBUG"
+    string message = 3;       
+    string timestamp = 4;    
+}
+
+// SendLogs方法的响应消息
+message LogResponse {
+    bool success = 1;             
+    int32 messages_received = 2;  //此stream中接收到的日志消息总数
+}
+
+// 定义 LoggingService
+service LoggingService {
+    //这是一个客户端流式RPC
+    //客户端可以持续发送一个LogEntry消息流
+    //当客户端发送完所有消息后，服务器会返回一个 LogResponse
+    rpc SendLogs(stream LogEntry) returns (LogResponse);
+}

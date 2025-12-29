@@ -1,0 +1,113 @@
+# 1 deployment - 1~5 pod replicas - 1 flask server per pod
+# 1 service to expose the deployment above
+# constraints:
+# pod anti-affinity: pod replicas distributed to different nodes
+# preferred weighted node affinity: (1) powerful nodes; (2) non-backup nodes; (3) backup nodes
+# (EXTRA) how to deploy pods to nodes with taints?
+# t1/t1.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-demo
+  labels:
+    app: flask-demo
+spec:
+  replicas: 1  # 初始副本数为 1
+  selector:
+    matchLabels:
+      app: flask-demo
+  template:
+    metadata:
+      labels:
+        app: flask-demo
+    spec:
+      containers:
+        - name: flask-demo
+          image: flask-k8s-demo:1.0.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5000
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+      affinity:
+        # Pod 反亲和：硬性要求，多个副本不能在同一节点
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchExpressions:
+                  - key: app
+                    operator: In
+                    values:
+                      - flask-demo
+              topologyKey: kubernetes.io/hostname  # 同一主机名（节点）不能有多个副本
+        
+        # 节点亲和：软性要求，加权优先级
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            # 优先级 1：优先选择 powerful 节点（权重 100）
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: capability
+                    operator: In
+                    values:
+                      - powerful
+            # 优先级 2：其次选择 normal 节点（权重 50）
+            - weight: 50
+              preference:
+                matchExpressions:
+                  - key: usage
+                    operator: In
+                    values:
+                      - normal
+            # 优先级 3：最后选择 backup 节点（权重 10）
+            - weight: 10
+              preference:
+                matchExpressions:
+                  - key: usage
+                    operator: In
+                    values:
+                      - backup
+      #让 5 个副本落在 5 个节点
+      #tolerations:
+      #  - key: class
+      #    operator: Equal
+      #    value: vip
+      #    effect: NoSchedule
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flask-demo-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: flask-demo
+  ports:
+    - port: 5000
+      targetPort: http
+      protocol: TCP

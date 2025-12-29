@@ -1,0 +1,15 @@
+[project]
+name = "spark"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "jupyter>=1.1.1",
+    "pyspark[sql]>=4.0.1",
+]
+
+# if the download is slow, uncomment this to use the SUSTech mirror for pypi
+# [tool.uv.pip]
+# index-url = "https://mirrors.sustech.edu.cn/pypi/web/simple"
+
